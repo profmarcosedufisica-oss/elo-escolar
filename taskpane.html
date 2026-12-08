@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elo Escolar</title>
+<link rel="stylesheet" href="taskpane.css">
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><b>Elo Escolar</b><button id="atualizar" class="small" type="button">Atualizar</button></div>
+  <label for="menu" class="sr">Tela</label>
+  <select id="menu" aria-label="Escolha a tela"></select>
+  <div id="ctx" class="ctx">Conectando ao Excel…</div>
+</header>
+<main id="tela"></main>
+<script src="js/core.js"></script>
+<script src="js/diario.js"></script>
+<script src="js/gestao.js"></script>
+<script>
+Office.onReady(function (info) {
+  if (info.host === Office.HostType.Excel) iniciar();
+  else document.getElementById('ctx').textContent = 'Abra este painel dentro do Excel.';
+});
+</script>
+</body>
+</html>

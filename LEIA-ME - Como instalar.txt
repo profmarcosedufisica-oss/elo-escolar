@@ -1,0 +1,61 @@
+ELO ESCOLAR – suplemento para Excel (OneDrive / Excel na Web)
+==============================================================
+
+O suplemento abre um painel lateral no Excel com as 10 telas do sistema
+(chamada, notas, conteúdo, ocorrências, trabalhos, alunos, relatórios,
+conselho, boletins e início). Ele lê e grava direto nas planilhas da pasta
+TESTE_3; nenhum dado sai do seu OneDrive.
+
+O Excel exige que os arquivos do painel estejam num endereço https. A forma
+gratuita é o GitHub Pages.
+
+
+1. Publicar os arquivos (uma vez só)
+------------------------------------
+a) Crie uma conta gratuita em github.com.
+b) Crie um repositório público chamado  elo-escolar.
+c) Em "Add file > Upload files", envie TODO o conteúdo desta pasta
+   (manifest.xml, taskpane.html, taskpane.css, commands.html, index.html
+   e as pastas js e assets), mantendo as pastas.
+d) Em Settings > Pages, escolha "Deploy from a branch", branch "main",
+   pasta "/ (root)" e salve. Depois de 1 ou 2 minutos o site fica em
+   https://SEU-USUARIO.github.io/elo-escolar/
+   (SEU-USUARIO é o seu nome de usuário no GitHub).
+e) Teste abrindo esse endereço no navegador: deve aparecer uma página
+   simples do Elo Escolar.
+
+
+2. Ajustar o manifest.xml
+-------------------------
+Abra o manifest.xml no Bloco de Notas, use "Substituir" e troque
+SEU-USUARIO pelo seu usuário do GitHub (são 11 ocorrências). Salve.
+Envie a versão corrigida para o repositório também (opcional, mas útil).
+
+
+3. Carregar no Excel na Web
+---------------------------
+a) Abra no OneDrive qualquer planilha da pasta TESTE_3.
+b) Página Inicial > Suplementos > Mais suplementos (em algumas versões:
+   Inserir > Suplementos).
+c) Aba "Meus suplementos" > "Carregar meu suplemento" > Procurar >
+   escolha o manifest.xml corrigido > Carregar.
+d) Aparece o botão "Elo Escolar" na guia Página Inicial. Clique para abrir
+   o painel.
+
+Observação: o Excel na Web guarda esse carregamento no navegador. Se você
+limpar o cache ou usar outro navegador/computador, repita o passo 3.
+
+
+4. Uso
+------
+- O painel reconhece o tipo de arquivo aberto: Diário de Classe, Gestão
+  (painel geral/cadastro) ou ATA. As telas que não servem para aquele
+  arquivo aparecem desativadas.
+- Na primeira abertura de cada arquivo, o Excel pode pedir para confiar nos
+  vínculos da pasta de trabalho. Aceite uma vez por arquivo, senão as
+  médias e a ATA não se atualizam.
+- Boletins: o painel mostra a prévia e abre a aba BOLETIM correspondente;
+  para gerar o PDF use Arquivo > Imprimir.
+- As regras das planilhas continuam valendo (A2 até 7,50 quando A1 = 0,00;
+  datas de T/I e de inclusão "A" na chamada etc.). O painel repete essas
+  checagens antes de gravar.
