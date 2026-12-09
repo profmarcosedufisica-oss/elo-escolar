@@ -154,6 +154,17 @@ async function abrir(id) {
   catch (e) { main.replaceChildren(h('div', { class: 'msg err', role: 'alert', text: erroExcel(e) })); }
 }
 
+// Marca o arquivo para abrir o painel sozinho nas próximas vezes.
+function autoAbrir() {
+  try {
+    const st = Office.context.document.settings;
+    if (st.get('Office.AutoShowTaskpaneWithDocument') !== true) {
+      st.set('Office.AutoShowTaskpaneWithDocument', true);
+      st.saveAsync(function () {});
+    }
+  } catch (e) { /* recurso indisponível nesta versão do Excel */ }
+}
+
 async function iniciar() {
   const ctx = document.getElementById('ctx');
   try { APP.arq = await detectar(); }
@@ -167,6 +178,7 @@ async function iniciar() {
     return;
   }
   ctx.textContent = 'Arquivo: ' + ARQ[APP.arq].nome;
+  autoAbrir();
   document.getElementById('atualizar').onclick = () => abrir(APP.tela);
   abrir(TELAS.find((t) => t.arq === APP.arq).id);
 }
